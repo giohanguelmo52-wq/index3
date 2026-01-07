@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nautilus MC | Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #efbf04;
+            --sakura: #ffb7c5;
+            --fondo: #050507;
+            --card-bg: #0d0d12;
+        }
+
+        /* --- BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--fondo);
+            color: #eee;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top, #111b2d 0%, #050507 100%);
+        }
+
+        /* --- SAKURA SUTIL --- */
+        #sakura-box {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        .petalo {
+            position: absolute;
+            background: var(--sakura);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.2;
+            animation: lluvia linear infinite;
+        }
+
+        @keyframes lluvia {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- HEADER COMPACTO --- */
+        header {
+            padding: 60px 20px 40px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .titulo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem); /* Tamaño reducido */
+            color: #fff;
+            line-height: 1;
+            text-shadow: 4px 4px 0px var(--oro);
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .btn-ip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(239, 191, 4, 0.5);
+            color: var(--oro);
+            padding: 12px 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+
+        .btn-ip:hover {
+            background: var(--oro);
+            color: #000;
+            box-shadow: 0 0 25px rgba(239, 191, 4, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* --- CATEGORÍAS REFINADAS (NUEVA ANIMACIÓN) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            z-index: 5;
+            position: relative;
+        }
+
+        .carta {
+            background: var(--card-bg);
+            padding: 40px 25px;
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: left; /* Alineación más profesional */
+        }
+
+        .carta:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--oro);
+            background: #12121a;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 15px rgba(239, 191, 4, 0.1);
+        }
+
+        .carta h2 {
+            font-family: 'Archivo Black';
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .carta:hover h2 { color: var(--oro); }
+
+        .carta p {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-left: 2px solid var(--oro);
+            padding-left: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover { color: var(--oro); padding-left: 15px; }
+
+        /* --- NOTIFICACIONES MINIMALISTAS (TIPO RPG) --- */
+        #notif-area {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 10000;
+        }
+
+        .notif-anime {
+            background: #111;
+            color: #fff;
+            padding: 15px 25px;
+            border-bottom: 3px solid var(--oro);
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transform: translateY(100px);
+            opacity: 0;
+            animation: notifUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes notifUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .notif-icon {
+            background: var(--oro);
+            color: #000;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            border-radius: 2px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="sakura-box"></div>
+    <div id="notif-area"></div>
+
+    <header>
+        <h1 class="titulo">NAUTILUS MC</h1>
+        <button class="btn-ip" onclick="copiarIP()">IP: NAUTILUSMC.NET</button>
+    </header>
+
+    <div class="grid">
+        <div class="carta">
+            <h2>Panel Admin</h2>
+            <p>Centro de mando para el staff. Solo personal autorizado.</p>
+            <a href="https://695dcffa50fcd40a2e02f77a--superb-youtiao-db66d0.netlify.app/" class="btn-link">ACCEDER</a>
+        </div>
+        <div class="carta">
+            <h2>Tienda</h2>
+            <p>Rangos exclusivos y ventajas para tu aventura en el servidor.</p>
+            <a href="https://Nautilusmc.tebex.io" class="btn-link">VER TIENDA</a>
+        </div>
+        <div class="carta" style="opacity: 0.5">
+            <h2>Market</h2>
+            <p>Economía global entre jugadores. Muy pronto disponible.</p>
+            <span style="color: var(--oro); font-size: 0.7rem; font-weight: bold;">EN CONSTRUCCIÓN</span>
+        </div>
+        <div class="carta">
+            <h2>Builders</h2>
+            <p>Aprende de los mejores maestros de la construcción.</p>
+            <a href="https://695db060576533b0c424710c--clinquant-faloodeh-7cf6a8.netlify.app/" class="btn-link">UNIRSE</a>
+        </div>
+    </div>
+
+    <script>
+        function copiarIP() {
+            navigator.clipboard.writeText("nautilusmc.net");
+            const area = document.getElementById('notif-area');
+            const n = document.createElement('div');
+            n.className = 'notif-anime';
+            n.innerHTML = `<div class="notif-icon">✔</div> IP COPIADA AL PORTAPAPELES`;
+            
+            // Limpiar anteriores
+            area.innerHTML = '';
+            area.appendChild(n);
+            
+            setTimeout(() => {
+                n.style.transition = "0.5s";
+                n.style.transform = "translateY(20px)";
+                n.style.opacity = "0";
+                setTimeout(() => n.remove(), 500);
+            }, 3000);
+        }
+
+        const box = document.getElementById('sakura-box');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'petalo';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.width = Math.random() * 8 + 4 + 'px';
+            p.style.height = p.style.width;
+            p.style.animationDuration = Math.random() * 8 + 5 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            box.appendChild(p);
+        }
+    </script>
+</body>
+</html>
